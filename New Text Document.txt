@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavan Uthsara - Study Support Videos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.2rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            width: 100%;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .featured-section {
+            margin-bottom: 3rem;
+        }
+
+        .featured-videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .filter-btn {
+            background: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #667eea;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #000;
+        }
+
+        .video-thumbnail iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-info {
+            padding: 1.2rem;
+        }
+
+        .video-category {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .video-description {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .no-videos {
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+            padding: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .featured-videos {
+                grid-template-columns: 1fr;
+            }
+
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <div class="logo">Pavan Uthsara</div>
+            <div class="nav-links">
+                <a href="#featured">Featured</a>
+                <a href="#all-videos">All Videos</a>
+                <a href="https://youtube.com/@YourChannel" target="_blank">YouTube Channel</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="featured-section" id="featured">
+            <h2 class="section-title">📌 Featured Videos</h2>
+            <div class="featured-videos" id="featuredVideos"></div>
+        </section>
+
+        <section id="all-videos">
+            <h2 class="section-title">📚 All Study Videos</h2>
+            <div class="filter-section">
+                <div class="filter-buttons" id="filterButtons"></div>
+            </div>
+            <div class="videos-grid" id="videosGrid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Empowering students, one video at a time 🎓 | © 2024 Pavan Uthsara</p>
+    </footer>
+
+    <script>
+        // Video data stored as JSON
+        const videoData = {
+            featured: [
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Introduction to Programming - Complete Guide",
+                    description: "A comprehensive introduction to programming concepts for beginners.",
+                    category: "Programming"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Data Structures Fundamentals",
+                    description: "Learn the essential data structures every student should know.",
+                    category: "Data Structures"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Exam Preparation Tips & Strategies",
+                    description: "Effective study techniques and exam strategies that actually work.",
+                    category: "Study Tips"
+                }
+            ],
+            videos: [
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Variables and Data Types Explained",
+                    description: "Understanding variables, data types, and memory allocation.",
+                    category: "Programming"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Functions and Methods Tutorial",
+                    description: "Master functions, parameters, and return values.",
+                    category: "Programming"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Arrays and Linked Lists",
+                    description: "Deep dive into arrays and linked lists implementation.",
+                    category: "Data Structures"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Stacks and Queues Made Simple",
+                    description: "Learn stacks and queues with practical examples.",
+                    category: "Data Structures"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Binary Trees and BST",
+                    description: "Binary trees, binary search trees, and traversal methods.",
+                    category: "Data Structures"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Database Normalization Guide",
+                    description: "Complete guide to database normalization forms.",
+                    category: "Database"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "SQL Queries Tutorial",
+                    description: "Master SQL queries from basic to advanced level.",
+                    category: "Database"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Time Management for Students",
+                    description: "Practical tips for managing your study time effectively.",
+                    category: "Study Tips"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Note-Taking Methods That Work",
+                    description: "Effective note-taking strategies for better retention.",
+                    category: "Study Tips"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Object-Oriented Programming Basics",
+                    description: "Understanding OOP concepts: classes, objects, inheritance.",
+                    category: "Programming"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Graph Algorithms Explained",
+                    description: "BFS, DFS, and shortest path algorithms.",
+                    category: "Algorithms"
+                },
+                {
+                    id: "dQw4w9WgXcQ",
+                    title: "Sorting Algorithms Comparison",
+                    description: "Compare bubble sort, merge sort, quick sort, and more.",
+                    category: "Algorithms"
+                }
+            ]
+        };
+
+        let currentFilter = 'All';
+
+        function getCategories() {
+            const categories = new Set(['All']);
+            videoData.videos.forEach(video => categories.add(video.category));
+            return Array.from(categories);
+        }
+
+        function createVideoCard(video) {
+            return `
+                <div class="video-card" data-category="${video.category}">
+                    <div class="video-thumbnail">
+                        <iframe 
+                            src="https://www.youtube.com/embed/${video.id}" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-category">${video.category}</span>
+                        <h3 class="video-title">${video.title}</h3>
+                        <p class="video-description">${video.description}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFeaturedVideos() {
+            const container = document.getElementById('featuredVideos');
+            container.innerHTML = videoData.featured.map(video => createVideoCard(video)).join('');
+        }
+
+        function renderFilterButtons() {
+            const container = document.getElementById('filterButtons');
+            const categories = getCategories();
+            
+            container.innerHTML = categories.map(category => `
+                <button class="filter-btn ${category === 'All' ? 'active' : ''}" 
+                        onclick="filterVideos('${category}')">
+                    ${category}
+                </button>
+            `).join('');
+        }
+
+        function renderVideos(filter = 'All') {
+            const container = document.getElementById('videosGrid');
+            const filteredVideos = filter === 'All' 
+                ? videoData.videos 
+                : videoData.videos.filter(video => video.category === filter);
+
+            if (filteredVideos.length === 0) {
+                container.innerHTML = '<div class="no-videos">No videos found in this category.</div>';
+            } else {
+                container.innerHTML = filteredVideos.map(video => createVideoCard(video)).join('');
+            }
+        }
+
+        function filterVideos(category) {
+            currentFilter = category;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.trim() === category) {
+                    btn.classList.add('active');
+                }
+            });
+
+            renderVideos(category);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFeaturedVideos();
+            renderFilterButtons();
+            renderVideos();
+        });
+    </script>
+</body>
+</html>
